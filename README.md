@@ -46,21 +46,14 @@ Install dependencies: flutter pub get
 
 Run the app: flutter run
 
+## 📱 Screenshots
 
-📱 Screenshots
-
-
-https://screenshots/login.png
-
-https://screenshots/home.png
-
-https://screenshots/explore.png
-
-https://screenshots/favorites.png
-
-https://screenshots/quiz.png
-
-https://screenshots/profile.png
+![Login Screen](screenshots/login.png)
+![Home Screen](screenshots/home.png)
+![Explore Screen](screenshots/explore.png)
+![Favorites Screen](screenshots/favorites.png)
+![Quiz Screen](screenshots/quiz.png)
+![Profile Screen](screenshots/profile.png)
 
 
 👨‍💻 Author
