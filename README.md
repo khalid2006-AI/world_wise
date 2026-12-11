@@ -57,7 +57,6 @@ Run the app: flutter run
   <img src="https://raw.githubusercontent.com/khalid2006-AI/world_wise/main/screenshots/profile.png" width="250" />
 </p>
 
-
 👨‍💻 Author
 - Khalid Hassan Mohamed Mansour
 - Ziad Ahmed Mhana
