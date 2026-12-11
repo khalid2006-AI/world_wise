@@ -48,17 +48,14 @@ Run the app: flutter run
 
 ## 📱 Screenshots
 
-![Login Screen](screenshots/login.png)
-
-![Home Screen](screenshots/home.png)
-
-![Explore Screen](screenshots/explore.png)
-
-![Favorites Screen](screenshots/favorites.png)
-
-![Quiz Screen](screenshots/quiz.png)
-
-![Profile Screen](screenshots/profile.png)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/khalid2006-AI/world_wise/main/screenshots/login.png" width="250" />
+  <img src="https://raw.githubusercontent.com/khalid2006-AI/world_wise/main/screenshots/home.png" width="250" />
+  <img src="https://raw.githubusercontent.com/khalid2006-AI/world_wise/main/screenshots/explore.png" width="250" />
+  <img src="https://raw.githubusercontent.com/khalid2006-AI/world_wise/main/screenshots/favorites.png" width="250" />
+  <img src="https://raw.githubusercontent.com/khalid2006-AI/world_wise/main/screenshots/quiz.png" width="250" />
+  <img src="https://raw.githubusercontent.com/khalid2006-AI/world_wise/main/screenshots/profile.png" width="250" />
+</p>
 
 
 👨‍💻 Author
