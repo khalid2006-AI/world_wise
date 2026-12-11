@@ -46,14 +46,6 @@ Install dependencies: flutter pub get
 
 Run the app: flutter run
 
-## 📱 Screenshots
-
-![Login Screen](https://raw.githubusercontent.com/khalid2006-AI/world_wise/main/screenshots/login.png)
-![Home Screen](https://raw.githubusercontent.com/khalid2006-AI/world_wise/main/screenshots/home.png)
-![Explore Screen](https://raw.githubusercontent.com/khalid2006-AI/world_wise/main/screenshots/explore.png)
-![Favorites Screen](https://raw.githubusercontent.com/khalid2006-AI/world_wise/main/screenshots/favorites.png)
-![Quiz Screen](https://raw.githubusercontent.com/khalid2006-AI/world_wise/main/screenshots/quiz.png)
-![Profile Screen](https://raw.githubusercontent.com/khalid2006-AI/world_wise/main/screenshots/profile.png)
 
 👨‍💻 Author
 - Khalid Hassan Mohamed Mansour
