@@ -31,39 +31,56 @@ lib/
 ├── providers/      # Riverpod State Notifiers and Providers
 ├── shared/         # Reusable widgets
 └── main.dart       # Entry point
+```
 
+## 🚀 How to Run
 
+1. Clone the repository:
 
+```bash
+git clone https://github.com/khalid2006-AI/world_wise.git
+```
 
-🚀 How to Run
+2. Navigate to the project directory:
 
+```bash
+cd world_wise
+```
 
-Clone the repository: git clone https://github.com/khalid2006-AI/world_wise.git
+3. Install dependencies:
 
-Navigate to the project directory: cd world_wise
+```bash
+flutter pub get
+```
 
-Install dependencies: flutter pub get
+4. Run the application:
 
-Run the app: flutter run
+```bash
+flutter run
+```
 
+## 📱 Screenshots
 
-<img width="362" height="746" alt="quiz" src="https://github.com/user-attachments/assets/95bf802d-aea8-49d1-ac9e-76ad1fdc8963" />
+### Login Screen
+![Login Screen](screenshots/login.png)
 
-<img width="380" height="742" alt="profile" src="https://github.com/user-attachments/assets/6250310d-11ed-482f-9818-8d7065c78dce" />
+### Home Screen
+![Home Screen](screenshots/home.png)
 
-<img width="386" height="747" alt="login" src="https://github.com/user-attachments/assets/5e068881-ae56-485f-af79-99e692cc927a" />
+### Explore Screen
+![Explore Screen](screenshots/explore.png)
 
-<img width="385" height="747" alt="home" src="https://github.com/user-attachments/assets/91ff228b-da6b-4915-b3d2-c6ea756b41e1" />
+### Favorites Screen
+![Favorites Screen](screenshots/favorites.png)
 
-<img width="366" height="742" alt="favorites" src="https://github.com/user-attachments/assets/6605c02a-ee56-44d3-8f47-8a1d620eed09" />
+### Quiz Screen
+![Quiz Screen](screenshots/quiz.png)
 
-<img width="362" height="738" alt="explore" src="https://github.com/user-attachments/assets/604706c7-e221-45dd-ae4f-85b327159467" />
+### Profile Screen
+![Profile Screen](screenshots/profile.png)
 
+## 👨‍💻 Authors
 
-
-
-
-👨‍💻 Author
 - Khalid Hassan Mohamed Mansour
 - Ziad Ahmed Mhana
 - Eyad Yasser EL-rayes
