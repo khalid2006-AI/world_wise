@@ -49,10 +49,15 @@ Run the app: flutter run
 ## 📱 Screenshots
 
 ![Login Screen](screenshots/login.png)
+
 ![Home Screen](screenshots/home.png)
+
 ![Explore Screen](screenshots/explore.png)
+
 ![Favorites Screen](screenshots/favorites.png)
+
 ![Quiz Screen](screenshots/quiz.png)
+
 ![Profile Screen](screenshots/profile.png)
 
 
