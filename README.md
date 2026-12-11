@@ -48,14 +48,18 @@ Run the app: flutter run
 
 ## 📱 Screenshots
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/khalid2006-AI/world_wise/main/screenshots/login.png" width="250" />
-  <img src="https://raw.githubusercontent.com/khalid2006-AI/world_wise/main/screenshots/home.png" width="250" />
-  <img src="https://raw.githubusercontent.com/khalid2006-AI/world_wise/main/screenshots/explore.png" width="250" />
-  <img src="https://raw.githubusercontent.com/khalid2006-AI/world_wise/main/screenshots/favorites.png" width="250" />
-  <img src="https://raw.githubusercontent.com/khalid2006-AI/world_wise/main/screenshots/quiz.png" width="250" />
-  <img src="https://raw.githubusercontent.com/khalid2006-AI/world_wise/main/screenshots/profile.png" width="250" />
-</p>
+<img width="362" height="738" alt="explore" src="https://github.com/user-attachments/assets/9f0e4401-496d-4159-9cfd-836249927041" />
+
+<img width="366" height="742" alt="favorites" src="https://github.com/user-attachments/assets/04345e0d-4264-457d-89ab-6a5f821f7718" />
+
+<img width="385" height="747" alt="home" src="https://github.com/user-attachments/assets/7b9444e5-4a02-4a22-82f6-08eb23ea8864" />
+
+<img width="386" height="747" alt="login" src="https://github.com/user-attachments/assets/4ffc40f5-05d6-4143-ad1e-6e2eb1cb45ab" />
+
+<img width="380" height="742" alt="profile" src="https://github.com/user-attachments/assets/99abd8e6-bf08-455a-8669-d49eb9072e2f" />
+
+<img width="362" height="746" alt="quiz" src="https://github.com/user-attachments/assets/4e7e3cf1-2467-4570-b096-f3c35acca8d6" />
+
 
 👨‍💻 Author
 - Khalid Hassan Mohamed Mansour
