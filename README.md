@@ -1,87 +1,160 @@
-# 🌍 WorldWise - Discover the World
+# 🌍 WorldWise – Discover the World
 
-WorldWise is a feature-rich, educational Flutter application designed to help users discover the world every day. It provides deep insights into different countries, their cultures, geographies, and allows users to test their knowledge through interactive quizzes.
+**WorldWise** is an educational Flutter mobile application designed to help users explore the world and discover fascinating information about different countries, cultures, and geographical locations.
+
+The application provides an interactive experience through daily country discoveries, country exploration, personalized favorites, and educational quizzes.
+
+---
 
 ## ✨ Features
 
-- **Daily Discovery:** Explore a new country every time you open the app.
-- **Explore Countries:** Browse, search, and filter through a comprehensive list of countries fetched from a real API.
-- **Smart Pagination:** Smooth scrolling experience with data loaded in chunks.
-- **Interactive Quizzes:** Test your knowledge about capitals and currencies with dynamic, randomized questions.
-- **Favorites:** Save your favorite countries locally to revisit them anytime.
-- **Authentication:** Secure login screen with form validation.
-- **Dark/Light Mode:** Switch seamlessly between themes with local persistence.
-- **Robust Error Handling:** Graceful handling of network errors with retry mechanisms.
+- 🌎 **Daily Discovery:** Discover a new country and learn interesting facts about it.
+- 🔍 **Explore Countries:** Browse, search, and filter a comprehensive list of countries using real API data.
+- 📄 **Smart Pagination:** Load country data in chunks for a smooth browsing experience.
+- 🧠 **Interactive Quizzes:** Test your knowledge about countries, capitals, and currencies through randomized questions.
+- ❤️ **Favorites:** Save your favorite countries locally and access them anytime.
+- 🔐 **Authentication:** Login interface with form validation.
+- 🌓 **Dark & Light Mode:** Switch between themes with local preference persistence.
+- ⚡ **State Management:** Efficient application state management using Riverpod.
+- 🌐 **API Integration:** Fetch real-world country information using REST APIs.
+- 🛡️ **Error Handling:** Handle network errors with retry mechanisms.
+
+---
+
+## 📥 Download APK
+
+<escape>**Latest Release: v1.0.0**</escape>
+
+Download and install WorldWise directly on your Android device.
+
+### [⬇️ Download WorldWise APK – v1.0.0](https://github.com/khalid2006-AI/world_wise/releases/tag/v1.0.0)
+
+**Installation:**
+1. Open the release page.
+2. Navigate to the **Assets** section.
+3. Download the APK file.
+4. Open the downloaded file on your Android device and follow the installation instructions.
+
+---
+
+## 📱 Screenshots
+
+Explore the application's user interface:
+
+### 🔐 Login Screen
+
+![Login Screen](screenshots/login.png)
+
+### 🏠 Home Screen
+
+![Home Screen](screenshots/home.png)
+
+### 🌍 Explore Screen
+
+![Explore Screen](screenshots/explore.png)
+
+### ❤️ Favorites Screen
+
+![Favorites Screen](screenshots/favorites.png)
+
+### 🧠 Quiz Screen
+
+![Quiz Screen](screenshots/quiz.png)
+
+### 👤 Profile Screen
+
+![Profile Screen](screenshots/profile.png)
+
+---
 
 ## 🛠️ Tech Stack & Packages
 
-- **Framework:** [Flutter](https://flutter.dev/)
-- **State Management:** [flutter_riverpod](https://pub.dev/packages/flutter_riverpod)
-- **Navigation:** [go_router](https://pub.dev/packages/go_router)
-- **Networking:** [dio](https://pub.dev/packages/dio)
-- **Local Storage:** [shared_preferences](https://pub.dev/packages/shared_preferences)
+| Technology | Purpose |
+|---|---|
+| **Flutter** | Cross-platform mobile development |
+| **Dart** | Programming language |
+| **flutter_riverpod** | State management |
+| **go_router** | Navigation and routing |
+| **Dio** | HTTP requests and API integration |
+| **shared_preferences** | Local data persistence |
+
+---
 
 ## 🏗️ Architecture & Folder Structure
+
+The project follows a feature-oriented structure to keep the code organized, maintainable, and scalable.
 
 ```text
 lib/
 ├── core/           # Core configurations (Theme, Router)
 ├── data/           # Models, API services, and Repositories
-├── features/       # UI Screens
-├── providers/      # Riverpod State Notifiers and Providers
+├── features/       # Application UI screens and features
+├── providers/      # Riverpod providers and state notifiers
 ├── shared/         # Reusable widgets
-└── main.dart       # Entry point
+└── main.dart       # Application entry point
 ```
 
-## 🚀 How to Run
+---
 
-1. Clone the repository:
+## 🚀 Getting Started
+
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+- Flutter SDK
+- Dart SDK
+- Android Studio or Visual Studio Code
+- An Android Emulator or physical Android device
+
+### Installation
+
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/khalid2006-AI/world_wise.git
 ```
 
-2. Navigate to the project directory:
+**2. Navigate to the project directory**
 
 ```bash
 cd world_wise
 ```
 
-3. Install dependencies:
+**3. Install dependencies**
 
 ```bash
 flutter pub get
 ```
 
-4. Run the application:
+**4. Run the application**
 
 ```bash
 flutter run
 ```
 
-## 📱 Screenshots
+---
 
-### Login Screen
-![Login Screen](screenshots/login.png)
+## 👨‍💻 Contributors
 
-### Home Screen
-![Home Screen](screenshots/home.png)
+This project was developed by:
 
-### Explore Screen
-![Explore Screen](screenshots/explore.png)
+- **Khalid Hassan Mohamed Mansour**
+- **Ziad Ahmed Mhana**
+- **Eyad Yasser EL-rayes**
+- **Saied Abdullah El-oney**
 
-### Favorites Screen
-![Favorites Screen](screenshots/favorites.png)
+---
 
-### Quiz Screen
-![Quiz Screen](screenshots/quiz.png)
+## 📌 Project Information
 
-### Profile Screen
-![Profile Screen](screenshots/profile.png)
+- **Project Name:** WorldWise
+- **Platform:** Android
+- **Framework:** Flutter
+- **Version:** 1.0.0
+- **Repository:** [WorldWise on GitHub](https://github.com/khalid2006-AI/world_wise)
+- **Release:** [v1.0.0](https://github.com/khalid2006-AI/world_wise/releases/tag/v1.0.0)
 
-## 👨‍💻 Authors
+---
 
-- Khalid Hassan Mohamed Mansour
-- Ziad Ahmed Mhana
-- Eyad Yasser EL-rayes
-- Saied Abdullah El-oney
+⭐ If you find this project interesting, consider giving the repository a star!
