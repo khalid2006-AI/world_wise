@@ -20,11 +20,34 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
   String? selectedAnswer;
   bool isAnswered = false;
   int score = 0;
-  int questionsAnswered = 0;
+  int currentQuestionIndex = 0;
   String questionType = 'capital';
   bool isFinished = false;
+  bool _isInitialized = false;
 
-  List<String> askedQuestions = [];
+  final List<String> _askedTypes = [];
+
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() {
+      if (mounted && !_isInitialized) {
+        final countries = ref.read(countriesProvider).value;
+        if (countries != null && countries.isNotEmpty) {
+          _startNewQuiz(countries);
+        }
+      }
+    });
+  }
+
+  void _startNewQuiz(List<Country> countries) {
+    _isInitialized = true;
+    _askedTypes.clear();
+    currentQuestionIndex = 0;
+    score = 0;
+    isFinished = false;
+    _generateQuestion(countries);
+  }
 
   void _generateQuestion(List<Country> countries) {
     if (countries.isEmpty) return;
@@ -40,8 +63,8 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
 
     final randomCountry = currentCountry!;
 
-    final possibleTypes = ['capital', 'currency'];
-    final remainingTypes = possibleTypes.where((t) => !askedQuestions.contains(t)).toList();
+    final allTypes = ['capital', 'currency', 'region'];
+    final remainingTypes = allTypes.where((t) => !_askedTypes.contains(t)).toList();
 
     if (remainingTypes.isEmpty) {
       setState(() {
@@ -51,28 +74,41 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
     }
 
     questionType = (remainingTypes..shuffle()).first;
-    askedQuestions.add(questionType);
+    _askedTypes.add(questionType);
 
-    final String correctAnswer = questionType == 'capital'
-        ? randomCountry.capital
-        : randomCountry.currency;
+    String correctAnswer;
+    if (questionType == 'capital') {
+      correctAnswer = randomCountry.capital;
+    } else if (questionType == 'currency') {
+      correctAnswer = randomCountry.currency;
+    } else {
+      correctAnswer = randomCountry.region;
+    }
 
     final List<String> allAnswers = [];
     final shuffledList = List.of(countries)..shuffle();
 
     for (var c in shuffledList) {
-      final ans = questionType == 'capital' ? c.capital : c.currency;
+      String ans;
+      if (questionType == 'capital') {
+        ans = c.capital;
+      } else if (questionType == 'currency') {
+        ans = c.currency;
+      } else {
+        ans = c.region;
+      }
+
       if (ans != correctAnswer && ans != 'Unknown' && !allAnswers.contains(ans)) {
         allAnswers.add(ans);
       }
       if (allAnswers.length == 2) break;
     }
 
-    final List<String> allOptions = [correctAnswer, ...allAnswers];
-    allOptions.shuffle();
+    final List<String> finalOptions = [correctAnswer, ...allAnswers];
+    finalOptions.shuffle();
 
     setState(() {
-      options = allOptions;
+      options = finalOptions;
       selectedAnswer = null;
       isAnswered = false;
     });
@@ -101,6 +137,14 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stack) => Center(child: Text('Error: $error')),
         data: (countries) {
+          if (countries.isEmpty) return const Center(child: Text('No data available'));
+
+          if (!_isInitialized) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) _startNewQuiz(countries);
+            });
+            return const Center(child: CircularProgressIndicator());
+          }
 
           if (isFinished) {
             return Center(
@@ -134,19 +178,21 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
             );
           }
 
-          if (currentCountry == null && countries.isNotEmpty) {
-            _generateQuestion(countries);
-          }
-
-          if (currentCountry == null) {
-            return const Center(child: Text('No data available'));
-          }
-
           final country = currentCountry!;
-          final correctAnswer = questionType == 'capital' ? country.capital : country.currency;
-          final questionText = questionType == 'capital'
-              ? 'What is the capital of ${country.name}?'
-              : 'What is the currency of ${country.name}?';
+
+          String correctAnswer;
+          String questionText;
+
+          if (questionType == 'capital') {
+            correctAnswer = country.capital;
+            questionText = 'What is the capital of ${country.name}?';
+          } else if (questionType == 'currency') {
+            correctAnswer = country.currency;
+            questionText = 'What is the currency of ${country.name}?';
+          } else {
+            correctAnswer = country.region;
+            questionText = 'In which region is ${country.name} located?';
+          }
 
           return Padding(
             padding: const EdgeInsets.all(24.0),
@@ -157,14 +203,14 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Question ${questionsAnswered + 1} of 3',
+                      'Question ${currentQuestionIndex + 1} of 3',
                       style: const TextStyle(fontSize: 16, color: Colors.grey),
                     ),
                   ],
                 ),
                 const SizedBox(height: 10),
                 LinearProgressIndicator(
-                  value: (questionsAnswered + 1) / 3,
+                  value: (currentQuestionIndex + 1) / 3,
                   backgroundColor: Colors.grey[800],
                   color: const Color(0xFF00B4D8),
                 ),
@@ -246,13 +292,13 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                 if (isAnswered)
                   FilledButton(
                     onPressed: () {
-                      if (questionsAnswered >= 2 || askedQuestions.length >= 2) {
+                      if (currentQuestionIndex >= 2) {
                         setState(() {
                           isFinished = true;
                         });
                       } else {
                         setState(() {
-                          questionsAnswered++;
+                          currentQuestionIndex++;
                           isAnswered = false;
                           selectedAnswer = null;
                         });
@@ -264,7 +310,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                       backgroundColor: const Color(0xFF00B4D8),
                     ),
                     child: Text(
-                      (questionsAnswered >= 2 || askedQuestions.length >= 2) ? 'Finish Quiz' : 'Next Question',
+                      currentQuestionIndex >= 2 ? 'Finish Quiz' : 'Next Question',
                       style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                     ),
                   ),
